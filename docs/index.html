@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Workflow Lab · 任务回放</title>
+<style>
+:root{color-scheme:light;font:16px/1.65 Inter,"Microsoft YaHei",sans-serif;color:#182e36;background:#f7f6ef}*{box-sizing:border-box}
+body{max-width:1020px;margin:auto;padding:28px clamp(16px,5vw,64px) 72px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b7c4bf;padding-bottom:12px}a{color:#125748}h1{font-size:clamp(35px,7vw,66px);line-height:1.05;letter-spacing:-.045em;margin:48px 0 18px}h2{font-size:26px;margin:0 0 8px}p{max-width:72ch;margin:6px 0 18px}section{background:white;border:1px solid #cbd3ce;border-radius:14px;padding:clamp(16px,4vw,34px);margin-top:24px}
+.controls,.nodes{display:flex;flex-wrap:wrap;gap:10px}.controls label{display:grid;font-size:14px;color:#46605b}select{font:inherit;background:white;padding:8px 12px;border-radius:5px;border:1px solid #8fa69e}.state{font: bold 24px/1.5 monospace;color:#12614e}.paused{color:#933d24}li{margin:5px 0}.node{padding:6px 12px;background:#ecf0ed;border-radius:4px}.replay{background:#155c50;color:white}small{color:#435957}.bar{display:grid;grid-template-columns:76px minmax(60px,1fr) 55px;align-items:center;gap:8px;margin:5px 0;font:14px monospace}meter{width:100%;height:1.5em}footer{margin-top:20px}
+</style>
+<header><strong>Agent Workflow Lab</strong><a href="https://github.com/zhangqingyue127/agent-workflow-lab">GitHub 源码 ↗</a></header>
+<main><h1>多 Agent 任务回放</h1><p>同一份任务经过计划审计、执行和独立验收，会在什么条件下通过或暂停？切换离线样例，查看编排器保存的结果。</p>
+<section><h2>任务验收</h2><div class="controls"><label>任务<select id="task"></select></label><label>模型替身行为<select id="mode"><option value="good">正常交付</option><option value="malicious">异常输出并拒收</option></select></label></div>
+<div aria-live="polite"><p class="state" id="state"></p><ul id="checks"></ul><small id="detail"></small></div></section>
+<section id="recovery"><h2>TraceGuard · 故障恢复</h2><p>这个合成场景将故障设在 Worker。算法比较修复各节点后的任务效用，给出归因分数，并计算应重跑的下游步骤。</p>
+<h3>候选节点归因分数</h3><div id="ranking"></div><h3>选择性重跑</h3><div class="nodes" id="nodes"></div><p id="cost"></p><small>绿色节点需要重跑。成本单位为合成图的预设权重。</small></section></main>
+<footer><a href="https://github.com/zhangqingyue127/agent-workflow-lab/blob/main/scripts/build_demo.py">查看展示数据的生成过程 ↗</a></footer>
+<script src="results.js"></script><script src="viewer.js"></script></html>
