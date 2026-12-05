@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>板块联动研究 Agent · 历史研究台</title><link rel="stylesheet" href="style.css">
+<style>main{max-width:1180px;margin:auto}nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}a{color:#245ba7}h1{font-size:clamp(24px,4vw,44px);line-height:1.3;margin:16px 0}section{scroll-margin-top:12px}summary{cursor:pointer}label{display:inline-flex;align-items:center;gap:8px}.hint{line-height:1.7}select{max-width:100%}#trace{overflow-wrap:anywhere}#status{font-weight:600}.mini th{white-space:normal}</style></head>
+<body><main>
+<a href="../">← 多 Agent 任务回放</a><h1>板块联动研究 Agent</h1>
+<p>历史研究台 · 从行业内部的上涨广度、集中度和跟随速度，追踪板块联动，再检查 Agent 如何取证与核验。</p>
+<nav><a href="#market">行业与概念</a><a href="#forecast">跨期预测</a><a href="#ledger">证据账本</a><a href="#agent">工具轨迹与实验</a></nav>
+<section class="card" id="market"><h2>行业内部结构</h2><label>交易日 <select id="day"></select></label> <span id="status" role="status">正在读取历史快照…</span>
+<p class="hint">点表头排序。收盘广度描述行业内上涨的覆盖面，前五贡献占比描述涨幅集中程度。两列结合起来看，可以区分普遍上涨和少数成分股拉动。</p><div class="scroll"><table class="main" id="mtable"></table></div></section>
+<section class="card"><h2>概念扩散与领涨－跟随 <span class="badge" id="conceptBadge"></span></h2><p class="hint">按交易日列出相关性最高的至多 12 对概念。滞后以分钟计；先后关系本身无法确定因果方向。</p><div id="concept"></div></section>
+<section class="card" id="structure"><h2>联动结构 · 整体走强还是少数拉动？</h2><p class="hint">用开盘一小时的广度与集中度计算行业排位差，比较今日信号、沿用上一期类别和后续时段的实际结构。行业基准和排位基准均使用此前最多 40 个交易日的中位数。</p><p id="structureStatus"></p><details open><summary>展开或收起行业对照</summary><div id="structures"></div></details></section>
+<section class="card" id="forecast"><h2>开盘一小时能解释后续收益吗？ <span class="badge" id="predBadge"></span></h2><p class="hint">以下是整个归档评估期的结果。逐日横截面拟合与按时间切分的测试回答不同问题；后者更接近模型面对新交易日的表现。</p><div id="pred"></div></section>
+<section class="card" id="ledger"><h2>硬检查与只追加账本</h2><p class="hint">按上方所选交易日，汇总账本中重复运行的检查次数。常规快照和刻意注入缺陷的测试分别统计。</p><div id="checks"></div></section>
+<section class="card"><h2>候选改进与规则</h2><p class="hint">候选经程序回放后留下接受或拒绝的记录。下表是整份归档的决策计数。</p><div id="candidates"></div><details><summary>展开已登记的规则</summary><div id="rules"></div></details></section>
+<section class="card" id="agent"><h2>Agent 工具调用回放</h2><p class="hint">逐条查看归档运行实际调用的工具与顺序，以及运行结局、重写次数和 token 用量。未记录的值显示为「—」。</p><label>运行记录 <select id="run"></select></label><p id="rstats"></p><div class="chips" id="trace"></div></section>
+<section class="card"><h2>Agent 对照实验</h2><p class="hint">A 为多步工具调用，B 为单次调用，B+ 增加数字核验，C 为程序模板。按组汇总归档实验条目（含重复实验），事实命中与 token 中位数只取状态为 ok 的条目。各组有效样本量不同。</p><div id="ablation"></div></section>
+</main><script src="render.js"></script><script src="viewer.js"></script></body></html>
