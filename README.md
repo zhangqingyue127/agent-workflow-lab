@@ -1,10 +1,10 @@
 # Agent Workflow Lab · 多 Agent 一人公司
 
-[五个量化实习项目 · 可视化总目录](https://zhangqingyue127.github.io/agent-workflow-lab/gallery/) · [多 Agent 运营台](https://zhangqingyue127.github.io/agent-workflow-lab/gallery/ops.html)
+[多 Agent 运营台](https://zhangqingyue127.github.io/agent-workflow-lab/)
 
 一个用 Python 控制任务状态、由两个模型分工完成内容生产的实习项目。Planner 把目标转成验收条件，另一个模型先审计划、再执行。每次产物进入 SQLite 账本，程序检查格式，Reviewer 对照原始材料给出结论。通过这条链路，可以追查一次交付为什么被接受、返工或暂停。
 
-[交互演示与运行记录](https://zhangqingyue127.github.io/agent-workflow-lab/) · [TraceGuard 恢复示例](https://zhangqingyue127.github.io/agent-workflow-lab/#recovery)
+[交互演示与运行记录](https://zhangqingyue127.github.io/agent-workflow-lab/) · [TraceGuard 恢复示例](https://zhangqingyue127.github.io/agent-workflow-lab/workflow.html#recovery)
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ python -m app.traceguard --seeds 10
 python -m scripts.build_demo
 ```
 
-打开 `docs/index.html` 即可查看结果。离线回归用确定性的模型替身驱动实际编排器和 SQLite 存储。演示涵盖报价表、季度指标摘要、指数快照三项固定任务，各执行正常交付和拒收两种情景。
+打开 `docs/workflow.html` 即可查看结果。离线回归用确定性的模型替身驱动实际编排器和 SQLite 存储。演示涵盖报价表、季度指标摘要、指数快照三项固定任务，各执行正常交付和拒收两种情景。
 
 ### 接入模型
 
