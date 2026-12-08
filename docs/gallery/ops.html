@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一人公司 · 运营台 · 归档回放</title>
+  <link rel="stylesheet" href="ops.css">
+<style>.command-card,[data-detail],[data-artifact],form,button,.dialog-close{display:none!important}</style></head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="kicker">ONE-PERSON COMPANY / LIVE OPS</p>
+        <h1>一人公司运营台 · 归档回放</h1>
+      </div>
+      <div class="live-pill"><span class="pulse"></span><span id="connection">历史快照</span></div>
+    </header>
+
+    <nav class="nav" id="nav"></nav>
+
+    <section class="command-card">
+      <div class="section-title"><span>新任务</span><small>提交后在后台自动采集素材并执行闭环</small></div>
+      <form id="task-form">
+        <label>部门<select id="department"><option value="content">舆情与内容</option><option value="quant">因子与模型研究</option><option value="product">小程序与产品</option></select></label>
+        <label>产物<select id="kind"><option value="article">公众号文章</option><option value="table">结果表格</option></select></label>
+        <label class="wide">目标<textarea id="goal" required rows="2" placeholder="例如：写一篇钠离子电池产业化进展的公众号稿（素材由后台自动检索采集）"></textarea></label>
+        <button type="submit">启动闭环</button><span id="submit-result" role="status"></span>
+      </form>
+    </section>
+
+    <main id="view"></main>
+  </div>
+
+  <dialog id="content-dialog"><button class="dialog-close" aria-label="关闭">×</button><article id="content-body"></article></dialog>
+  <dialog id="task-dialog"><button class="dialog-close" aria-label="关闭">×</button><article id="task-detail"></article></dialog>
+  <script src="ops.js"></script>
+<a style="position:fixed;bottom:5px;right:8px;z-index:99999;background:#123c44;color:white;padding:5px 12px;border-radius:6px;font:12px/1.6 system-ui;text-decoration:none" href="./">← 展示目录 · 历史展示</a></body>
+</html>

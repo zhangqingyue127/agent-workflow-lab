@@ -1,5 +1,7 @@
 # Agent Workflow Lab · 多 Agent 一人公司
 
+[五个量化实习项目 · 可视化总目录](https://zhangqingyue127.github.io/agent-workflow-lab/gallery/) · [多 Agent 运营台](https://zhangqingyue127.github.io/agent-workflow-lab/gallery/ops.html)
+
 一个用 Python 控制任务状态、由两个模型分工完成内容生产的实习项目。Planner 把目标转成验收条件，另一个模型先审计划、再执行。每次产物进入 SQLite 账本，程序检查格式，Reviewer 对照原始材料给出结论。通过这条链路，可以追查一次交付为什么被接受、返工或暂停。
 
 [交互演示与运行记录](https://zhangqingyue127.github.io/agent-workflow-lab/) · [TraceGuard 恢复示例](https://zhangqingyue127.github.io/agent-workflow-lab/#recovery)
