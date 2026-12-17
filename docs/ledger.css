@@ -1,0 +1,19 @@
+#labnav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px;font:600 14px/1.5 system-ui}
+#labnav a{color:#235547;background:white;border:1px solid #c6d6ce;border-radius:8px;padding:9px 14px;text-decoration:none}
+#labnav a:hover,#labnav [aria-current]{color:white;background:#204d42}
+#ledgerBox{font:14px/1.65 system-ui;color:#213e38;padding:clamp(14px,2.4vw,28px);background:#fff;border:1px solid #ccd8cf;border-radius:16px;margin:18px 0;min-width:0}
+#ledgerBox *{box-sizing:border-box}#ledgerBox h2{margin:0;color:#163a31;font:700 21px/1.45 system-ui}
+#ledgerBox p{color:#536862;line-height:1.7;margin:9px 0}
+#ledgerBox .spread{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+#ledgerBox .figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0;gap:8px}
+#ledgerBox .figures div{background:#eff5f1;padding:12px;border-radius:9px}
+#ledgerBox strong{display:block;font-size:clamp(19px,2.3vw,28px);font-variant-numeric:tabular-nums}
+#ledgerBox summary{cursor:pointer;font-weight:bold;padding:9px 0}
+#ledgerBox input,#ledgerBox select{font:inherit;padding:6px;border:1px solid #99b2a8;background:white;color:#15382d;border-radius:6px}
+#ledgerBox input{max-width:100px}
+#ledgerBox .overflow{overflow:auto}#ledgerBox table{border-collapse:collapse;min-width:100%;font-size:13px}
+#ledgerBox td,#ledgerBox th{white-space:nowrap;text-align:right;padding:9px;border-bottom:1px solid #e5ece7}
+#ledgerBox td:first-child,#ledgerBox th:first-child{text-align:left}
+#ledgerBox progress{accent-color:#287563;width:100%}
+#ledgerBox output{color:#126249;font-weight:bold}
+@media(max-width:650px){#ledgerBox .figures{grid-template-columns:repeat(2,1fr)}#labnav a{padding:7px 10px}}

@@ -1,6 +1,10 @@
-# Agent Workflow Lab · 多 Agent 一人公司
+# Agent Workflow Lab · 多 Agent 一人公司与板块联动研究台
 
 [多 Agent 运营台](https://zhangqingyue127.github.io/agent-workflow-lab/)
+
+[板块联动](https://zhangqingyue127.github.io/agent-workflow-lab/sector/) · [API 成本台账](https://zhangqingyue127.github.io/agent-workflow-lab/#ledgerBox) · [工作流与评测](https://zhangqingyue127.github.io/agent-workflow-lab/workflow.html)
+
+历史快照包含 35 条运营台模型调用、229 轮板块研究。单价留空，按输入输出 token 分别估算，未记录用量的调用不计费估算。页面不连接交易或模型服务。
 
 一个用 Python 控制任务状态、由两个模型分工完成内容生产的实习项目。Planner 把目标转成验收条件，另一个模型先审计划、再执行。每次产物进入 SQLite 账本，程序检查格式，Reviewer 对照原始材料给出结论。通过这条链路，可以追查一次交付为什么被接受、返工或暂停。
 
